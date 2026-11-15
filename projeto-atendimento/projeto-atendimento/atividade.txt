@@ -1,0 +1,76 @@
+﻿Contexto
+Uma central de atendimento gera senhas para os clientes e distribui o atendimento entre os guichês disponíveis.
+O sistema deve manter o controle da fila de espera (senhas geradas) e do histórico de atendimentos realizados em cada guichê.
+
+Diagrama de Classes
++---------------------------------------------+
+| Senha                                       |
++---------------------------------------------+
+| - id: int                                   |
+| - dataGerac: DateTime                       |
+| - horaGerac: DateTime                       |
+| - dataAtend: DateTime                       |
+| - horaAtend: DateTime                       |
++---------------------------------------------+
+| + Senha(int id)                             |
+|    -> instanciar o objeto inicializando os  |
+|       atributos id, dataGerac e horaGerac   |
+| + dadosParciais(): string                   |
+|    -> retornar id + "-" + dataGerac + "-" + |
+|       horaGerac                             |
+| + dadosCompletos(): string                  |
+|    -> retornar id + "-" + dataGerac + "-" + |
+|       horaGerac + "-" + dataAtend + "-" +   |
+|       horaAtend                             |
++---------------------------------------------+
+
++------------------------------------------------+
+| Senhas                                         |
++------------------------------------------------+
+| - proximoAtendimento: int                      |
+| - filaSenhas: Queue<Senha>                     |
++------------------------------------------------+
+| + Senhas()                                     |
+|    -> instanciar a fila de senhas e definir o  |
+|       próximo atendimento como 1               |
+| + gerar(): void                                |
+|    -> colocar a senha gerada na fila de senhas |
++------------------------------------------------+
+
++-------------------------------------------------+
+| Guiche                                          |
++-------------------------------------------------+
+| - id: int                                       |
+| - atendimentos: Queue<Senha>                    |
++-------------------------------------------------+
+| + Guiche()                                      |
+|    -> instanciar a fila de atendimentos e       |
+|       inicializar id com 0                      |
+| + Guiche(int id)                                |
+|    -> instanciar a fila de atendimentos e       |
+|       inicializar id com o argumento passado    |
+| + chamar(Queue<Senha> filaSenhas): bool         |
+|    -> retirar a próxima senha da fila de senhas |
+|       e colocá-la na fila de atendimentos do    |
+|       respectivo guichê. Retornar indicativo    |
+|       de sucesso (true/false)                   |
++-------------------------------------------------+
+
++----------------------------------------+
+| Guiches                                |
++----------------------------------------+
+| - listaGuiches: List<Guiche>           |
++----------------------------------------+
+| + Guiches()                            |
+|    -> instanciar a lista de guichês    |
+| + adicionar(Guiche guiche): void       |
+|    -> adicionar um novo guichê à lista |
++----------------------------------------+
+
+Funcionalidades da Interface
+
+- Gerar senha
+- Cadastrar novo guichê (informando a quantidade de guichês)
+- Chamar a próxima senha da fila para um guichê específico
+- Listar senhas geradas (aguardando atendimento)
+- Listar atendimentos realizados por guichê
