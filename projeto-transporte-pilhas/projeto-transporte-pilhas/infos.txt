@@ -1,0 +1,54 @@
+﻿inicialmente, duas garagens: Guarulhos; Congonhas.
+frota inicial: 8 vans.
+
+CLASSES ---
+
+Veiculo
+- id
+- maximoPassageiros
+
+Veiculos (não estão em nenhuma garagem)
+- pilhaVeiculos
++ cadastrarVeiculo(Veiculo veiculo)
+
+Viagem
+- id
+- idVeiculo
+- origem
+- destino
+
+Viagens
+- listaViagens
++ cadastrarViagem(Viagem viagem)
+
+Garagem
+- id
+- qtdeVeiculos
+- pilhaVeiculos
+- local
+
+Garagens
+- listaGaragens
++ cadastrarGaragem(Garagem garagem)
+
+---
+
+OPÇÕES DO SELETOR (Program.cs deverá ter um laço while) ---
+
+0. Encerrar programa
+1. Cadastrar veículo (surge em uma garagem, no topo da pilha)
+2. Cadastrar garagem 
+3. Iniciar jornada (liberar movimentações de viagens)
+ps.: Todo início de jornada, os veículos são alternadamente distribuídos entre os destinos (garagens). Uma viagem só pode ser liberada quando a jornada diária foi iniciada.
+
+4. Encerrar jornada (proíbe movimentações de viagens)
+ps.: O encerramento da jornada consiste na geração de uma lista informando, veículo a veículo, a quantidade de passageiros transportados, com a "limpeza" das ocorrências das viagens anteriores.
+ps2.: Cadastros de novos veículos e novas garagens só podem ser realizados com a jornada diária encerrada.
+
+5. Liberar viagem de uma determinada origem para um determinado destino (veículo que fará a viagem é o do topo da pilha; usuário informa origem, destino e qtde de passageiros menor ou igual à capacidade do veículo)
+6. Listar veículos em determinada garagem (informando a quantidade de veículos e potenciais de transporte (individuais e total))
+7. Informar quantidade de viagens efetuadas de uma determinada origem para um determinado destino 
+8. Listar viagens efetuadas de uma determinada origem para um determinado destino (idVeiculo, origem e destino)
+9. Informar quantidade de passageiros transportados de uma determinada origem para um determinado destino
+
+---
